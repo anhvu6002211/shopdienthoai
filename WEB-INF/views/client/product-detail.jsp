@@ -9,7 +9,7 @@
                 <meta charset="UTF-8">
                 <meta name="viewport" content="width=device-width, initial-scale=1.0">
                 <title>${product.name} - CellphoneX Chính Hãng</title>
-                <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/style.css">
+                <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/style.css?v=2">
                 <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/3d-viewer.css">
             </head>
 
@@ -58,7 +58,7 @@
                             <!-- Panel 1: Ảnh chụp sản phẩm (mặc định) -->
                             <div id="panelPhotos" class="gallery-panel active">
                                 <div class="main-image-wrap">
-                                    <img id="mainDetailImage" src="${product.image}" alt="${product.name}">
+                                    <img id="mainDetailImage" class="main-image" src="${product.image}" alt="${product.name}">
                                 </div>
                                 <div style="display: flex; gap: 10px; justify-content: center;">
                                     <div class="thumb-item active" data-full-img="${product.image}"
@@ -150,33 +150,63 @@
                             </div>
 
                             <!-- Price Box -->
-                            <div class="detail-price-box">
-                                <span class="detail-sale-price">${product.formattedSalePrice}</span>
+                            <div class="detail-price-box" id="detailPriceBox"
+                                 data-base-sale="${product.salePrice != null ? product.salePrice.longValue() : product.price.longValue()}"
+                                 data-base-orig="${product.price != null ? product.price.longValue() : 0}">
+                                <span class="detail-sale-price" id="detailSalePrice">${product.formattedSalePrice}</span>
                                 <c:if test="${product.discountPercent > 0}">
-                                    <span class="detail-original-price">${product.formattedPrice}</span>
+                                    <span class="detail-original-price" id="detailOrigPrice">${product.formattedPrice}</span>
                                     <span class="badge-discount">-${product.discountPercent}%</span>
                                 </c:if>
                             </div>
 
                             <!-- Color selector -->
-                            <div class="option-group">
-                                <div class="option-label">Chọn phiên bản màu sắc:</div>
-                                <div class="option-chips">
-                                    <button type="button" class="chip-btn active">Titan Tự Nhiên</button>
-                                    <button type="button" class="chip-btn">Titan Sa Mạc</button>
-                                    <button type="button" class="chip-btn">Titan Đen</button>
+                            <c:if test="${not empty colorOptions}">
+                                <div class="option-group">
+                                    <div class="option-label">Chọn phiên bản màu sắc:</div>
+                                    <div class="option-chips">
+                                        <c:forEach var="col" items="${colorOptions}" varStatus="st">
+                                            <button type="button" class="chip-btn ${st.first ? 'active' : ''}" onclick="selectOptionChip(this, false)">${col}</button>
+                                        </c:forEach>
+                                    </div>
                                 </div>
-                            </div>
+                            </c:if>
 
                             <!-- Storage / Spec selector -->
-                            <div class="option-group">
-                                <div class="option-label">Dung lượng bộ nhớ:</div>
-                                <div class="option-chips">
-                                    <button type="button" class="chip-btn active">256 GB</button>
-                                    <button type="button" class="chip-btn">512 GB</button>
-                                    <button type="button" class="chip-btn">1 TB</button>
+                            <c:if test="${not empty storageOptions && not empty storageLabel}">
+                                <div class="option-group">
+                                    <div class="option-label">${storageLabel}</div>
+                                    <div class="option-chips">
+                                        <c:forEach var="opt" items="${storageOptions}">
+                                            <button type="button" class="chip-btn ${opt[2]}" data-delta="${opt[1]}" onclick="selectOptionChip(this, true)">${opt[0]}</button>
+                                        </c:forEach>
+                                    </div>
                                 </div>
-                            </div>
+                            </c:if>
+                            <script>
+                                function formatVnd(num) {
+                                    return Math.max(0, Math.round(num)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + '₫';
+                                }
+                                function selectOptionChip(btn, updatePrice) {
+                                    const group = btn.closest('.option-chips');
+                                    if (!group) return;
+                                    group.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+                                    btn.classList.add('active');
+
+                                    if (updatePrice) {
+                                        const box = document.getElementById('detailPriceBox');
+                                        if (!box) return;
+                                        const baseSale = parseFloat(box.getAttribute('data-base-sale')) || 0;
+                                        const baseOrig = parseFloat(box.getAttribute('data-base-orig')) || 0;
+                                        const delta = parseFloat(btn.getAttribute('data-delta')) || 0;
+
+                                        const saleEl = document.getElementById('detailSalePrice');
+                                        const origEl = document.getElementById('detailOrigPrice');
+                                        if (saleEl) saleEl.textContent = formatVnd(baseSale + delta);
+                                        if (origEl && baseOrig > 0) origEl.textContent = formatVnd(baseOrig + delta);
+                                    }
+                                }
+                            </script>
 
                             <!-- Promotions Box (CellphoneS style) -->
                             <div

@@ -946,15 +946,63 @@ button, input, select, textarea {
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
+    padding: 12px;
     background: radial-gradient(circle, rgba(0, 243, 255, 0.06) 0%, transparent 70%);
     border-radius: var(--radius-sm);
 }
 
+.main-image-wrap img,
 .main-image {
     max-height: 100%;
     max-width: 100%;
+    width: auto;
+    height: auto;
     object-fit: contain;
+    display: block;
     filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.8));
+}
+
+.option-group {
+    margin-bottom: 12px;
+}
+
+.option-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.option-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chip-btn {
+    background: var(--cyber-surface);
+    color: var(--text-main);
+    border: 1px solid var(--cyber-border);
+    border-radius: var(--radius-sm);
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.chip-btn:hover {
+    border-color: var(--neon-cyan);
+    color: var(--neon-cyan);
+}
+
+.chip-btn.active {
+    background: rgba(0, 243, 255, 0.14);
+    border-color: var(--neon-cyan);
+    color: var(--neon-cyan);
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.25);
+    font-weight: 600;
 }
 
 .detail-info {

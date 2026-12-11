@@ -6,9 +6,20 @@ import java.sql.SQLException;
 
 public class DBContext {
 
-    private static final String URL = "jdbc:mysql://localhost:3306/cellphones_db?useUnicode=true&characterEncoding=UTF-8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Ho_Chi_Minh";
-    private static final String USER = "root";
-    private static final String PASSWORD = "";
+    private static String envOrDefault(String key, String fallback) {
+        String val = System.getenv(key);
+        return (val != null && !val.trim().isEmpty()) ? val.trim() : fallback;
+    }
+
+    private static String buildUrl() {
+        String host = envOrDefault("DB_HOST", "localhost");
+        String port = envOrDefault("DB_PORT", "3306");
+        String dbName = envOrDefault("DB_NAME", "cellphones_db");
+        String useSsl = envOrDefault("DB_SSL", "false");
+        return "jdbc:mysql://" + host + ":" + port + "/" + dbName
+                + "?useUnicode=true&characterEncoding=UTF-8&useSSL=" + useSsl
+                + "&allowPublicKeyRetrieval=true&serverTimezone=Asia/Ho_Chi_Minh";
+    }
 
     static {
         try {
@@ -19,6 +30,11 @@ public class DBContext {
     }
 
     public static Connection getConnection() throws SQLException {
-        return DriverManager.getConnection(URL, USER, PASSWORD);
+        String user = envOrDefault("DB_USER", "root");
+        String pass = System.getenv("DB_PASSWORD");
+        if (pass == null) {
+            pass = "";
+        }
+        return DriverManager.getConnection(buildUrl(), user, pass);
     }
 }
