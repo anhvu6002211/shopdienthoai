@@ -1,0 +1,1677 @@
+/* ====================================================================
+ * ORBITRON CYBER HUD DESIGN SYSTEM
+ * Inspired by Google Stitch Project & Orbitron Typography
+ * https://stitch.withgoogle.com/projects/17726347500699551587
+ * Futuristic Geometric HUD, Cyber Cyan Neon (#00f3ff), Deep Obsidian Space
+ * ==================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200');
+
+:root {
+    /* Orbitron & Cyber Neon Palette */
+    --cyber-bg: #030712;
+    --cyber-bg-alt: #050d1a;
+    --cyber-surface: #07152b;
+    --cyber-card: rgba(8, 22, 44, 0.88);
+    --cyber-card-hover: rgba(12, 32, 64, 0.95);
+    --cyber-border: rgba(0, 243, 255, 0.28);
+    --cyber-border-bright: #00f3ff;
+    --cyber-border-dim: rgba(0, 243, 255, 0.12);
+
+    /* Neon Accents */
+    --neon-cyan: #00f3ff;
+    --neon-cyan-glow: rgba(0, 243, 255, 0.6);
+    --neon-blue: #0088ff;
+    --neon-magenta: #ff0055;
+    --neon-magenta-glow: rgba(255, 0, 85, 0.6);
+    --neon-green: #00ff9d;
+    --neon-amber: #ffb703;
+
+    /* Theme Primary Mappings */
+    --primary: #00f3ff;
+    --primary-hover: #5df7ff;
+    --primary-light: rgba(0, 243, 255, 0.12);
+    --primary-gradient: linear-gradient(135deg, #00f3ff 0%, #0088ff 100%);
+    --sale-gradient: linear-gradient(135deg, rgba(0, 102, 255, 0.35) 0%, rgba(0, 243, 255, 0.12) 50%, rgba(3, 11, 28, 0.98) 100%);
+    --card-glow: 0 0 20px rgba(0, 243, 255, 0.18);
+    --card-glow-hover: 0 0 30px rgba(0, 243, 255, 0.45);
+
+    /* Typography Colors */
+    --text-main: #f0f6fc;
+    --text-muted: #7dd3fc;
+    --text-dim: #64748b;
+    --text-cyan: #00f3ff;
+
+    /* Typography Fonts (Chuẩn tiếng Việt 100% không bao giờ lỗi dấu) */
+    --font-heading: 'Orbitron', 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-cyber: 'Orbitron', 'Be Vietnam Pro', sans-serif;
+
+    /* Border Radius & Geometry */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-pill: 9999px;
+
+    /* HUD Shadows */
+    --shadow-hud: 0 0 15px rgba(0, 243, 255, 0.2);
+    --shadow-hud-lg: 0 0 30px rgba(0, 243, 255, 0.35);
+    --shadow-text: 0 0 8px rgba(0, 243, 255, 0.6);
+}
+
+/* Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--cyber-bg);
+    background-image: 
+        radial-gradient(circle at 50% 0%, rgba(0, 243, 255, 0.08) 0%, transparent 60%),
+        linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 32px 32px, 32px 32px;
+    background-attachment: fixed;
+    color: var(--text-main);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+ul, ol {
+    list-style: none;
+}
+
+button, input, select, textarea {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+.container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* Material Symbols Helper */
+.material-symbols-outlined {
+    font-size: 20px;
+    vertical-align: middle;
+}
+
+/* ====================================================================
+ * TOP BAR & HEADER (ORBITRON CYBER HUD)
+ * ==================================================================== */
+.top-banner {
+    background: #040d1a;
+    border-bottom: 1px solid var(--cyber-border-dim);
+    color: var(--neon-cyan);
+    text-align: center;
+    font-size: 12px;
+    font-family: var(--font-cyber);
+    font-weight: 600;
+    padding: 6px 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.top-banner strong {
+    color: var(--neon-magenta);
+    text-shadow: 0 0 8px var(--neon-magenta-glow);
+}
+
+.main-header {
+    background: rgba(4, 13, 26, 0.92);
+    backdrop-filter: blur(16px);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--cyber-border);
+    box-shadow: 0 4px 20px rgba(0, 243, 255, 0.15);
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+    gap: 18px;
+}
+
+/* Brand Logo (Orbitron Sci-Fi) */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    text-transform: uppercase;
+}
+
+.logo span strong {
+    color: var(--neon-cyan);
+    text-shadow: 0 0 12px var(--neon-cyan);
+}
+
+.logo-badge {
+    background: rgba(0, 243, 255, 0.15);
+    color: var(--neon-cyan);
+    border: 1px solid var(--neon-cyan);
+    padding: 2px 7px;
+    border-radius: var(--radius-sm);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    box-shadow: 0 0 8px rgba(0, 243, 255, 0.4);
+}
+
+/* Catalog Quick Button */
+.btn-category-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0, 243, 255, 0.08);
+    border: 1px solid var(--cyber-border);
+    color: var(--neon-cyan);
+    padding: 9px 16px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-family: var(--font-cyber);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: all 0.25s ease;
+}
+
+.btn-category-toggle:hover {
+    background: rgba(0, 243, 255, 0.2);
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
+    transform: translateY(-1px);
+}
+
+/* Smart Search Bar with Dropdown */
+.search-wrapper {
+    flex: 1;
+    max-width: 480px;
+    position: relative;
+}
+
+.search-form {
+    display: flex;
+    align-items: center;
+    background: rgba(7, 21, 43, 0.95);
+    border: 1px solid var(--cyber-border);
+    border-radius: var(--radius-sm);
+    padding: 5px 8px 5px 16px;
+    transition: all 0.25s ease;
+    box-shadow: inset 0 0 10px rgba(0, 243, 255, 0.05);
+}
+
+.search-form:focus-within {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.35), inset 0 0 10px rgba(0, 243, 255, 0.1);
+}
+
+.search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 13px;
+    color: #ffffff;
+    background: transparent;
+    letter-spacing: 0.02em;
+}
+
+.search-input::placeholder {
+    color: #64748b;
+}
+
+.search-btn {
+    border: none;
+    background: transparent;
+    color: var(--neon-cyan);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    transition: all 0.2s;
+}
+
+.search-btn:hover {
+    color: #ffffff;
+    text-shadow: 0 0 10px var(--neon-cyan);
+}
+
+/* Live Search Suggestions Dropdown */
+.search-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    background: #07152b;
+    border-radius: var(--radius-sm);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 243, 255, 0.25);
+    border: 1px solid var(--cyber-border);
+    display: none;
+    z-index: 1010;
+    overflow: hidden;
+}
+
+.search-dropdown.active {
+    display: block;
+}
+
+.search-suggestion-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--cyber-border-dim);
+    color: var(--text-main);
+    transition: background 0.2s;
+}
+
+.search-suggestion-item:hover {
+    background: rgba(0, 243, 255, 0.12);
+}
+
+.search-suggestion-item img {
+    width: 44px;
+    height: 44px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--cyber-border-dim);
+}
+
+.search-suggestion-info {
+    flex: 1;
+}
+
+.search-suggestion-title {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.search-suggestion-price {
+    font-size: 13px;
+    font-family: var(--font-cyber);
+    font-weight: 700;
+    color: var(--neon-cyan);
+    text-shadow: 0 0 6px var(--neon-cyan-glow);
+}
+
+/* Header Action Buttons */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-action-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #e2e8f0;
+    font-size: 12px;
+    font-family: var(--font-cyber);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    transition: all 0.2s;
+}
+
+.header-action-item:hover {
+    background: rgba(0, 243, 255, 0.1);
+    border-color: var(--cyber-border);
+    color: var(--neon-cyan);
+    box-shadow: 0 0 12px rgba(0, 243, 255, 0.25);
+}
+
+.header-action-icon-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background: var(--neon-cyan);
+    color: #030712;
+    font-family: var(--font-cyber);
+    font-size: 11px;
+    font-weight: 800;
+    min-width: 18px;
+    height: 18px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+    box-shadow: 0 0 8px var(--neon-cyan);
+}
+
+/* User Account Dropdown */
+.user-menu-wrap {
+    position: relative;
+}
+
+.user-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 240px;
+    background: #07152b;
+    border-radius: var(--radius-sm);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 243, 255, 0.25);
+    border: 1px solid var(--cyber-border);
+    color: var(--text-main);
+    display: none;
+    overflow: hidden;
+    z-index: 1010;
+}
+
+.user-menu-wrap:hover .user-dropdown {
+    display: block;
+}
+
+.user-dropdown-header {
+    padding: 14px 16px;
+    background: rgba(0, 243, 255, 0.05);
+    border-bottom: 1px solid var(--cyber-border-dim);
+}
+
+.user-dropdown-name {
+    font-size: 14px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--neon-cyan);
+    letter-spacing: 0.04em;
+}
+
+.user-dropdown-role {
+    font-size: 11px;
+    font-family: var(--font-cyber);
+    color: var(--text-muted);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    margin-top: 2px;
+}
+
+.user-dropdown a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 16px;
+    font-size: 13px;
+    color: #cbd5e1;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.user-dropdown a:hover {
+    background: rgba(0, 243, 255, 0.12);
+    color: var(--neon-cyan);
+}
+
+/* ====================================================================
+ * HERO SECTION (CYBER HUD MEGA MENU + SLIDER BANNERS)
+ * ==================================================================== */
+.hero-section {
+    padding: 20px 0;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 240px 1fr 280px;
+    gap: 16px;
+}
+
+/* Sidebar Categories (HUD Panel) */
+.category-sidebar {
+    background: var(--cyber-card);
+    backdrop-filter: blur(12px);
+    border-radius: var(--radius-sm);
+    padding: 8px 0;
+    border: 1px solid var(--cyber-border);
+    box-shadow: var(--shadow-hud);
+}
+
+.category-menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #cbd5e1;
+    border-left: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.category-menu-item:hover {
+    background: rgba(0, 243, 255, 0.1);
+    color: var(--neon-cyan);
+    border-left-color: var(--neon-cyan);
+    padding-left: 20px;
+    text-shadow: 0 0 8px rgba(0, 243, 255, 0.5);
+}
+
+.category-item-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.category-item-left .material-symbols-outlined {
+    color: var(--neon-cyan);
+    font-size: 18px;
+}
+
+/* Main Hero Carousel */
+.hero-slider-wrap {
+    background: var(--cyber-card);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    position: relative;
+    border: 1px solid var(--cyber-border);
+    box-shadow: var(--shadow-hud);
+}
+
+.hero-slide {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Right Side Tech Banners */
+.hero-side-banners {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.side-banner-card {
+    background: var(--cyber-card);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1px solid var(--cyber-border);
+    height: 118px;
+    position: relative;
+    transition: all 0.25s ease;
+}
+
+.side-banner-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.35);
+}
+
+.side-banner-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ====================================================================
+ * FLASH SALE / CYBER MATRIX SECTION (ELECTRIC BLUE / NEON AZURE THEME)
+ * ==================================================================== */
+.flash-sale-section {
+    background: linear-gradient(135deg, rgba(0, 80, 240, 0.35) 0%, rgba(0, 160, 255, 0.16) 45%, rgba(3, 11, 28, 0.98) 100%);
+    border: 1px solid rgba(0, 180, 255, 0.55);
+    border-radius: var(--radius-sm);
+    padding: 20px 22px;
+    margin: 28px 0;
+    box-shadow: 0 0 35px rgba(0, 102, 255, 0.38), inset 0 0 25px rgba(0, 210, 255, 0.1);
+    color: #fff;
+    position: relative;
+}
+
+.flash-sale-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-bottom: 1px solid rgba(0, 180, 255, 0.35);
+    padding-bottom: 14px;
+}
+
+.flash-sale-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #00d2ff;
+    text-shadow: 0 0 14px rgba(0, 210, 255, 0.75), 0 0 28px rgba(0, 102, 255, 0.55);
+}
+
+.flash-sale-title .material-symbols-outlined {
+    color: #00d2ff !important;
+    filter: drop-shadow(0 0 8px #00d2ff);
+}
+
+.countdown-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-cyber);
+    font-size: 12px;
+    font-weight: 600;
+    color: #93c5fd;
+    letter-spacing: 0.05em;
+}
+
+.countdown-digit {
+    background: #020a17;
+    color: #00f3ff;
+    border: 1px solid rgba(0, 210, 255, 0.65);
+    padding: 4px 8px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-cyber);
+    font-weight: 800;
+    font-size: 15px;
+    box-shadow: 0 0 12px rgba(0, 210, 255, 0.5);
+}
+
+/* Thẻ sản phẩm bên trong Flash Sale đồng bộ tone xanh dương */
+.flash-sale-section .product-card {
+    background: rgba(4, 16, 36, 0.92);
+    border-color: rgba(0, 140, 255, 0.38);
+    box-shadow: 0 4px 20px rgba(0, 15, 40, 0.6);
+}
+
+.flash-sale-section .product-card:hover {
+    border-color: #00d2ff;
+    box-shadow: 0 0 28px rgba(0, 150, 255, 0.45);
+}
+
+.flash-sale-section .badge-discount {
+    background: rgba(0, 102, 255, 0.28);
+    color: #38bdf8;
+    border-color: #0284c7;
+    text-shadow: 0 0 6px rgba(56, 189, 248, 0.75);
+    box-shadow: 0 0 10px rgba(0, 102, 255, 0.4);
+}
+
+.flash-sale-section .badge-installment {
+    background: rgba(0, 210, 255, 0.16);
+    color: #00f3ff;
+    border-color: #00f3ff;
+}
+
+.flash-sale-section .product-card::before {
+    border-top: 2px solid #00d2ff;
+    border-left: 2px solid #00d2ff;
+}
+
+.flash-sale-section .card-action-btn {
+    border-color: rgba(0, 180, 255, 0.45);
+    color: #00d2ff;
+}
+
+.flash-sale-section .card-action-btn:hover {
+    background: #00d2ff;
+    color: #020a17;
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.7);
+}
+
+/* ====================================================================
+ * PRODUCTS GRID & CYBER PRODUCT CARDS
+ * ==================================================================== */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+/* Cyber Product Card (Futuristic Tech Module) */
+.product-card {
+    background: var(--cyber-card);
+    backdrop-filter: blur(10px);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid var(--cyber-border);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+    overflow: hidden;
+}
+
+.product-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid var(--neon-cyan);
+    border-left: 2px solid var(--neon-cyan);
+}
+
+.product-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 8px;
+    height: 8px;
+    border-bottom: 2px solid var(--neon-cyan);
+    border-right: 2px solid var(--neon-cyan);
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--neon-cyan);
+    box-shadow: 0 8px 30px rgba(0, 243, 255, 0.25), inset 0 0 15px rgba(0, 243, 255, 0.06);
+    background: var(--cyber-card-hover);
+}
+
+/* Discount & Installment Badges */
+.badge-group {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    z-index: 2;
+}
+
+.badge-discount {
+    background: rgba(255, 0, 85, 0.2);
+    color: var(--neon-magenta);
+    border: 1px solid var(--neon-magenta);
+    font-family: var(--font-cyber);
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: var(--radius-sm);
+    letter-spacing: 0.05em;
+    text-shadow: 0 0 6px var(--neon-magenta-glow);
+    box-shadow: 0 0 8px rgba(255, 0, 85, 0.3);
+}
+
+.badge-installment {
+    background: rgba(0, 243, 255, 0.12);
+    color: var(--neon-cyan);
+    border: 1px solid var(--neon-cyan);
+    font-family: var(--font-cyber);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+    letter-spacing: 0.05em;
+    box-shadow: 0 0 6px rgba(0, 243, 255, 0.25);
+}
+
+.product-thumbnail-wrap {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 10px 0;
+    overflow: hidden;
+    background: radial-gradient(circle, rgba(0, 243, 255, 0.05) 0%, transparent 70%);
+    border-radius: var(--radius-sm);
+}
+
+.product-thumbnail {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    transition: transform 0.4s ease;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.6));
+}
+
+.product-card:hover .product-thumbnail {
+    transform: scale(1.08);
+}
+
+.product-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #f1f5f9;
+    line-height: 1.4;
+    height: 40px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    margin-bottom: 8px;
+    transition: color 0.2s;
+}
+
+.product-card:hover .product-title {
+    color: var(--neon-cyan);
+}
+
+.product-prices {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.price-current {
+    font-size: 17px;
+    font-family: var(--font-cyber);
+    font-weight: 800;
+    color: var(--neon-cyan);
+    letter-spacing: 0.04em;
+    text-shadow: 0 0 10px var(--neon-cyan-glow);
+}
+
+.price-original {
+    font-size: 12px;
+    font-family: var(--font-cyber);
+    color: #64748b;
+    text-decoration: line-through;
+}
+
+/* Smember promotion line (Cyber Tag) */
+.product-promo-note {
+    background: rgba(0, 243, 255, 0.06);
+    border: 1px dashed var(--cyber-border);
+    border-radius: var(--radius-sm);
+    padding: 5px 8px;
+    font-size: 11px;
+    font-family: var(--font-cyber);
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    letter-spacing: 0.03em;
+}
+
+.product-promo-note span {
+    color: var(--neon-cyan);
+}
+
+/* Rating & Wishlist */
+.product-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #94a3b8;
+    border-top: 1px solid var(--cyber-border-dim);
+    padding-top: 8px;
+    margin-top: 6px;
+}
+
+.rating-stars {
+    color: var(--neon-amber);
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    font-family: var(--font-cyber);
+    font-weight: 700;
+}
+
+.card-action-btn {
+    background: rgba(0, 243, 255, 0.1);
+    border: 1px solid var(--cyber-border);
+    color: var(--neon-cyan);
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.card-action-btn:hover {
+    background: var(--neon-cyan);
+    color: #030712;
+    box-shadow: 0 0 12px var(--neon-cyan);
+}
+
+/* ====================================================================
+ * SECTION TITLE & SHELF STYLES (ORBITRON HUD TITLES)
+ * ==================================================================== */
+.section-wrapper {
+    margin: 36px 0;
+}
+
+.section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--cyber-border-dim);
+    padding-bottom: 10px;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 800;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    position: relative;
+    padding-left: 16px;
+}
+
+.section-title::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 2px;
+    bottom: 2px;
+    width: 4px;
+    background: var(--neon-cyan);
+    box-shadow: 0 0 8px var(--neon-cyan);
+}
+
+.section-link {
+    font-family: var(--font-cyber);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--neon-cyan);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.2s;
+}
+
+.section-link:hover {
+    text-shadow: 0 0 10px var(--neon-cyan);
+    letter-spacing: 0.12em;
+}
+
+/* ====================================================================
+ * PRODUCT DETAIL PAGE (HUD SPEC MATRIX)
+ * ==================================================================== */
+.product-detail-grid {
+    display: grid;
+    grid-template-columns: 460px 1fr 340px;
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.detail-gallery {
+    background: var(--cyber-card);
+    padding: 20px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--cyber-border);
+    box-shadow: var(--shadow-hud);
+}
+
+.main-image-wrap {
+    height: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, rgba(0, 243, 255, 0.06) 0%, transparent 70%);
+    border-radius: var(--radius-sm);
+}
+
+.main-image {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.8));
+}
+
+.detail-info {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.detail-title {
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 0.04em;
+    line-height: 1.3;
+}
+
+.detail-price-box {
+    background: rgba(0, 243, 255, 0.05);
+    border: 1px solid var(--cyber-border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+}
+
+.detail-price-box .price-current {
+    font-size: 26px;
+    font-weight: 900;
+}
+
+.detail-price-box .price-original {
+    font-size: 15px;
+}
+
+/* Specification HUD Table */
+.spec-box {
+    background: var(--cyber-card);
+    border-radius: var(--radius-sm);
+    padding: 18px;
+    border: 1px solid var(--cyber-border);
+    box-shadow: var(--shadow-hud);
+}
+
+.spec-title {
+    font-family: var(--font-heading);
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--neon-cyan);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--cyber-border-dim);
+    padding-bottom: 8px;
+}
+
+.spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.spec-table tr {
+    border-bottom: 1px solid var(--cyber-border-dim);
+}
+
+.spec-table td {
+    padding: 9px 6px;
+}
+
+.spec-label {
+    color: #94a3b8;
+    width: 40%;
+}
+
+.spec-val {
+    color: #f1f5f9;
+    font-weight: 500;
+}
+
+/* Cyber Action Buttons */
+.btn-buy-now {
+    background: var(--neon-cyan);
+    color: #030712;
+    border: none;
+    padding: 14px 20px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-heading);
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.4);
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.btn-buy-now:hover {
+    background: #5df7ff;
+    box-shadow: 0 0 30px rgba(0, 243, 255, 0.7);
+    transform: translateY(-2px);
+}
+
+.btn-add-cart {
+    background: transparent;
+    color: var(--neon-cyan);
+    border: 1px solid var(--neon-cyan);
+    padding: 12px 20px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.btn-add-cart:hover {
+    background: rgba(0, 243, 255, 0.15);
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.35);
+}
+
+/* ====================================================================
+ * CART & CHECKOUT CYBER TERMINAL
+ * ==================================================================== */
+.cart-container {
+    background: var(--cyber-card);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--cyber-border);
+    padding: 24px;
+    margin: 28px auto;
+    max-width: 900px;
+    box-shadow: var(--shadow-hud);
+}
+
+.cart-title {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--neon-cyan);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--cyber-border-dim);
+    padding-bottom: 12px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--cyber-border-dim);
+}
+
+.cart-item img {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    background: rgba(0, 243, 255, 0.04);
+    border: 1px solid var(--cyber-border-dim);
+    border-radius: var(--radius-sm);
+}
+
+.cart-item-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #f1f5f9;
+}
+
+.cart-item-price {
+    font-family: var(--font-cyber);
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--neon-cyan);
+}
+
+.qty-control {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--cyber-border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.qty-btn {
+    background: rgba(0, 243, 255, 0.1);
+    border: none;
+    color: var(--neon-cyan);
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.qty-btn:hover {
+    background: var(--neon-cyan);
+    color: #030712;
+}
+
+.qty-input {
+    width: 44px;
+    height: 32px;
+    text-align: center;
+    border: none;
+    background: #030712;
+    color: #fff;
+    font-family: var(--font-cyber);
+    font-weight: 700;
+}
+
+/* ====================================================================
+ * CATEGORY & FILTER SYSTEM (CYBER HUD FILTERS)
+ * ==================================================================== */
+.filter-bar {
+    background: var(--cyber-card);
+    border: 1px solid var(--cyber-border);
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow-hud);
+}
+
+.filter-chip {
+    background: rgba(0, 243, 255, 0.06);
+    border: 1px solid var(--cyber-border-dim);
+    color: #cbd5e1;
+    padding: 6px 14px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-cyber);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.filter-chip:hover, .filter-chip.active {
+    background: rgba(0, 243, 255, 0.2);
+    border-color: var(--neon-cyan);
+    color: var(--neon-cyan);
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+}
+
+/* Sort Dropdown */
+.sort-select {
+    background: #07152b;
+    border: 1px solid var(--cyber-border);
+    color: var(--neon-cyan);
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-cyber);
+    font-size: 12px;
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+}
+
+/* Pagination (Orbitron Style) */
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 36px 0;
+}
+
+.page-item {
+    background: var(--cyber-card);
+    border: 1px solid var(--cyber-border);
+    color: var(--neon-cyan);
+    font-family: var(--font-cyber);
+    font-weight: 700;
+    font-size: 13px;
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.page-item:hover, .page-item.active {
+    background: var(--neon-cyan);
+    color: #030712;
+    box-shadow: 0 0 15px var(--neon-cyan);
+}
+
+/* ====================================================================
+ * AUTH FORMS (LOGIN / REGISTER CYBER MATRIX)
+ * ==================================================================== */
+.auth-box {
+    background: var(--cyber-card);
+    border: 1px solid var(--cyber-border);
+    border-radius: var(--radius-sm);
+    padding: 32px 36px;
+    max-width: 440px;
+    margin: 48px auto;
+    box-shadow: 0 0 35px rgba(0, 243, 255, 0.2);
+    position: relative;
+}
+
+.auth-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 12px;
+    height: 12px;
+    border-top: 2px solid var(--neon-cyan);
+    border-left: 2px solid var(--neon-cyan);
+}
+
+.auth-box::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 12px;
+    height: 12px;
+    border-bottom: 2px solid var(--neon-cyan);
+    border-right: 2px solid var(--neon-cyan);
+}
+
+.auth-title {
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--neon-cyan);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    text-align: center;
+    margin-bottom: 24px;
+    text-shadow: 0 0 10px var(--neon-cyan-glow);
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-label {
+    display: block;
+    font-family: var(--font-cyber);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.form-input {
+    width: 100%;
+    background: rgba(3, 7, 18, 0.85);
+    border: 1px solid var(--cyber-border);
+    color: #fff;
+    padding: 11px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+.form-input:focus {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.35);
+}
+
+.btn-auth-submit {
+    width: 100%;
+    background: var(--neon-cyan);
+    color: #030712;
+    border: none;
+    padding: 13px 20px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-heading);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.35);
+    transition: all 0.25s ease;
+    margin-top: 10px;
+}
+
+.btn-auth-submit:hover {
+    background: #5df7ff;
+    box-shadow: 0 0 30px rgba(0, 243, 255, 0.7);
+    transform: translateY(-2px);
+}
+
+/* ====================================================================
+ * FOOTER (ORBITRON CYBER FOOTER)
+ * ==================================================================== */
+.site-footer {
+    background: #020610;
+    border-top: 1px solid var(--cyber-border);
+    color: #94a3b8;
+    padding: 48px 0 24px 0;
+    margin-top: 60px;
+    font-size: 13px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    margin-bottom: 36px;
+}
+
+.footer-title {
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--neon-cyan);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--cyber-border-dim);
+    padding-bottom: 8px;
+}
+
+.footer-links li {
+    margin-bottom: 9px;
+    color: #94a3b8;
+}
+
+.footer-links a:hover {
+    color: var(--neon-cyan);
+    text-shadow: 0 0 6px var(--neon-cyan-glow);
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--cyber-border-dim);
+    padding-top: 20px;
+    text-align: center;
+    font-family: var(--font-cyber);
+    font-size: 11px;
+    color: #64748b;
+    letter-spacing: 0.06em;
+}
+
+/* ====================================================================
+ * RESPONSIVE ADJUSTMENTS
+ * ==================================================================== */
+@media (max-width: 1024px) {
+    .hero-grid {
+        grid-template-columns: 200px 1fr;
+    }
+    .hero-side-banners {
+        display: none;
+    }
+    .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .product-detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+    }
+    .category-sidebar {
+        display: none;
+    }
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .header-actions span:not(.cart-badge) {
+        display: none;
+    }
+/* ====================================================================
+ * TOAST NOTIFICATIONS (ORBITRON CYBER HUD)
+ * ==================================================================== */
+.toast-container {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.toast {
+    background: rgba(4, 18, 36, 0.95);
+    border: 1px solid var(--neon-cyan);
+    color: #fff;
+    padding: 14px 20px;
+    border-radius: var(--radius-sm);
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.4);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-cyber);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    min-width: 300px;
+    backdrop-filter: blur(12px);
+}
+
+.toast-success {
+    border-color: var(--neon-cyan);
+}
+
+.toast-success .material-symbols-outlined {
+    color: var(--neon-cyan);
+    text-shadow: 0 0 8px var(--neon-cyan);
+}
+
+.toast-error {
+    border-color: var(--neon-magenta);
+    box-shadow: 0 0 20px rgba(255, 0, 85, 0.4);
+}
+
+.toast-error .material-symbols-outlined {
+    color: var(--neon-magenta);
+    text-shadow: 0 0 8px var(--neon-magenta);
+}
+
+/* ====================================================================
+ * CART & CHECKOUT TWO-COLUMN LAYOUT
+ * ==================================================================== */
+.cart-layout {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 24px;
+    align-items: start;
+    margin-top: 16px;
+}
+
+.cart-items-box {
+    background: var(--cyber-card);
+    border: 1px solid var(--cyber-border);
+    border-radius: var(--radius-sm);
+    padding: 22px;
+    box-shadow: var(--shadow-hud);
+}
+
+.cart-item-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--cyber-border-dim);
+}
+
+.cart-item-img {
+    width: 76px;
+    height: 76px;
+    object-fit: contain;
+    background: radial-gradient(circle, rgba(0, 243, 255, 0.06) 0%, transparent 70%);
+    border: 1px solid var(--cyber-border-dim);
+    border-radius: var(--radius-sm);
+    padding: 4px;
+}
+
+.cart-item-info {
+    flex: 1;
+}
+
+.cart-summary-box {
+    background: var(--cyber-card);
+    border: 1px solid var(--cyber-border);
+    border-radius: var(--radius-sm);
+    padding: 22px;
+    box-shadow: var(--shadow-hud);
+    position: sticky;
+    top: 86px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    font-size: 13px;
+    color: #94a3b8;
+    border-bottom: 1px solid var(--cyber-border-dim);
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 16px 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.summary-total-val {
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--neon-cyan);
+    text-shadow: 0 0 10px var(--neon-cyan-glow);
+}
+
+.btn-checkout {
+    width: 100%;
+    background: var(--neon-cyan);
+    color: #030712;
+    border: none;
+    padding: 14px 20px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-heading);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.4);
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.btn-checkout:hover {
+    background: #5df7ff;
+    box-shadow: 0 0 30px rgba(0, 243, 255, 0.7);
+    transform: translateY(-2px);
+}
+
+.empty-cart-wrap {
+    background: var(--cyber-card);
+    border: 1px solid var(--cyber-border);
+    border-radius: var(--radius-sm);
+    padding: 48px 24px;
+    text-align: center;
+    box-shadow: var(--shadow-hud);
+}
+
+/* ====================================================================
+ * CATEGORY PAGE & FILTER SIDEBAR
+ * ==================================================================== */
+.category-page-grid {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 24px;
+    align-items: start;
+    margin-top: 16px;
+}
+
+.filter-sidebar {
+    background: var(--cyber-card);
+    border: 1px solid var(--cyber-border);
+    border-radius: var(--radius-sm);
+    padding: 20px;
+    box-shadow: var(--shadow-hud);
+}
+
+.filter-group {
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--cyber-border-dim);
+    padding-bottom: 16px;
+}
+
+.filter-heading {
+    font-family: var(--font-cyber);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--neon-cyan);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.filter-chip-list, .filter-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Cyber Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #020610;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 243, 255, 0.3);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #00f3ff;
+    box-shadow: 0 0 10px #00f3ff;
+}

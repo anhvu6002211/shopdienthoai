@@ -1,0 +1,452 @@
+/* ====================================================================
+ * 3D VIEWER - CYBERPUNK / ORBITRON NEON HUD DESIGN
+ * Sketchfab 3D 360° Interactive Model Viewer
+ * Giai đoạn 3: Tích hợp tab xem 3D tại product-detail.jsp
+ * ==================================================================== */
+
+/* ===== TAB SWITCHER: Ảnh / 3D 360° ===== */
+.gallery-tab-switcher {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 16px;
+    background: rgba(3, 7, 18, 0.7);
+    border: 1px solid var(--cyber-border);
+    border-radius: var(--radius-sm);
+    padding: 4px;
+    position: relative;
+    overflow: hidden;
+}
+
+.gallery-tab-switcher::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+    opacity: 0.6;
+}
+
+.gallery-tab {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-dim);
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-cyber);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.gallery-tab::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0, 243, 255, 0.1) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.gallery-tab:hover {
+    color: var(--text-muted);
+    border-color: var(--cyber-border-dim);
+}
+
+.gallery-tab:hover::before {
+    opacity: 1;
+}
+
+.gallery-tab.active {
+    background: rgba(0, 243, 255, 0.08);
+    border-color: var(--neon-cyan);
+    color: var(--neon-cyan);
+    box-shadow:
+        0 0 15px rgba(0, 243, 255, 0.2),
+        inset 0 0 15px rgba(0, 243, 255, 0.05);
+    text-shadow: 0 0 8px var(--neon-cyan-glow);
+}
+
+.gallery-tab.active::before {
+    opacity: 1;
+}
+
+.gallery-tab .material-symbols-outlined {
+    font-size: 20px;
+    transition: transform 0.3s ease;
+}
+
+.gallery-tab:hover .material-symbols-outlined {
+    transform: scale(1.15);
+}
+
+.gallery-tab.active .material-symbols-outlined {
+    filter: drop-shadow(0 0 6px var(--neon-cyan));
+}
+
+/* ===== 3D Badge Glow Pulse ===== */
+.badge-3d-glow {
+    background: var(--neon-cyan);
+    color: #030712;
+    font-family: var(--font-cyber);
+    font-size: 10px;
+    font-weight: 900;
+    padding: 2px 6px;
+    border-radius: 3px;
+    letter-spacing: 0.12em;
+    box-shadow: 0 0 8px var(--neon-cyan), 0 0 20px rgba(0, 243, 255, 0.3);
+    animation: badge3dPulse 2s ease-in-out infinite;
+    position: relative;
+}
+
+@keyframes badge3dPulse {
+    0%, 100% {
+        box-shadow: 0 0 8px var(--neon-cyan), 0 0 20px rgba(0, 243, 255, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 14px var(--neon-cyan), 0 0 35px rgba(0, 243, 255, 0.5);
+    }
+}
+
+/* ===== GALLERY PANELS ===== */
+.gallery-panel {
+    display: none;
+}
+
+.gallery-panel.active {
+    display: block;
+    animation: panelFadeIn 0.4s ease-out;
+}
+
+@keyframes panelFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== 3D VIEWER PANEL ===== */
+.panel-3d-viewer {
+    position: relative;
+}
+
+/* HUD Badge trên góc */
+.viewer-3d-hud-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0, 243, 255, 0.08);
+    border: 1px solid var(--neon-cyan);
+    border-radius: var(--radius-sm);
+    padding: 6px 14px;
+    margin-bottom: 12px;
+    font-family: var(--font-cyber);
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--neon-cyan);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-shadow: 0 0 8px var(--neon-cyan-glow);
+    box-shadow: 0 0 12px rgba(0, 243, 255, 0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+.viewer-3d-hud-badge::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 243, 255, 0.15), transparent);
+    animation: hudScanline 3s ease-in-out infinite;
+}
+
+@keyframes hudScanline {
+    0% { left: -100%; }
+    100% { left: 200%; }
+}
+
+.viewer-3d-hud-badge .material-symbols-outlined {
+    font-size: 18px;
+    filter: drop-shadow(0 0 6px var(--neon-cyan));
+    animation: iconFloat 3s ease-in-out infinite;
+}
+
+@keyframes iconFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2px); }
+}
+
+/* ===== SKETCHFAB EMBED WRAPPER ===== */
+.sketchfab-embed-wrapper {
+    width: 100%;
+    height: 380px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    position: relative;
+    background: #020610;
+    border: 1px solid var(--cyber-border);
+    box-shadow:
+        0 0 20px rgba(0, 243, 255, 0.12),
+        inset 0 0 40px rgba(0, 0, 0, 0.5);
+}
+
+/* HUD Corner Brackets */
+.sketchfab-embed-wrapper::before,
+.sketchfab-embed-wrapper::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.sketchfab-embed-wrapper::before {
+    top: 0;
+    left: 0;
+    border-top: 2px solid var(--neon-cyan);
+    border-left: 2px solid var(--neon-cyan);
+    box-shadow:
+        -2px -2px 8px rgba(0, 243, 255, 0.4),
+        inset 2px 2px 8px rgba(0, 243, 255, 0.2);
+}
+
+.sketchfab-embed-wrapper::after {
+    bottom: 0;
+    right: 0;
+    border-bottom: 2px solid var(--neon-cyan);
+    border-right: 2px solid var(--neon-cyan);
+    box-shadow:
+        2px 2px 8px rgba(0, 243, 255, 0.4),
+        inset -2px -2px 8px rgba(0, 243, 255, 0.2);
+}
+
+/* Glow effect khi iframe đã load thành công */
+.sketchfab-embed-wrapper.viewer-loaded {
+    border-color: var(--neon-cyan);
+    box-shadow:
+        0 0 25px rgba(0, 243, 255, 0.25),
+        0 0 60px rgba(0, 243, 255, 0.1),
+        inset 0 0 20px rgba(0, 243, 255, 0.05);
+    animation: viewerGlowPulse 4s ease-in-out infinite;
+}
+
+@keyframes viewerGlowPulse {
+    0%, 100% {
+        box-shadow:
+            0 0 25px rgba(0, 243, 255, 0.2),
+            0 0 60px rgba(0, 243, 255, 0.08);
+    }
+    50% {
+        box-shadow:
+            0 0 35px rgba(0, 243, 255, 0.3),
+            0 0 80px rgba(0, 243, 255, 0.15);
+    }
+}
+
+/* ===== PLACEHOLDER (Trước khi load 3D) ===== */
+.viewer-3d-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    background:
+        radial-gradient(circle at 50% 50%, rgba(0, 243, 255, 0.06) 0%, transparent 60%),
+        repeating-linear-gradient(0deg, transparent, transparent 30px, rgba(0, 243, 255, 0.03) 30px, rgba(0, 243, 255, 0.03) 31px),
+        repeating-linear-gradient(90deg, transparent, transparent 30px, rgba(0, 243, 255, 0.03) 30px, rgba(0, 243, 255, 0.03) 31px);
+    transition: all 0.3s ease;
+}
+
+.viewer-3d-placeholder:hover {
+    background:
+        radial-gradient(circle at 50% 50%, rgba(0, 243, 255, 0.12) 0%, transparent 60%),
+        repeating-linear-gradient(0deg, transparent, transparent 30px, rgba(0, 243, 255, 0.06) 30px, rgba(0, 243, 255, 0.06) 31px),
+        repeating-linear-gradient(90deg, transparent, transparent 30px, rgba(0, 243, 255, 0.06) 30px, rgba(0, 243, 255, 0.06) 31px);
+}
+
+.placeholder-3d-icon {
+    width: 80px;
+    height: 80px;
+    border: 2px solid var(--cyber-border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    position: relative;
+    background: rgba(0, 243, 255, 0.05);
+    transition: all 0.4s ease;
+}
+
+.viewer-3d-placeholder:hover .placeholder-3d-icon {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 25px rgba(0, 243, 255, 0.4);
+    transform: scale(1.08);
+}
+
+.placeholder-3d-icon .material-symbols-outlined {
+    font-size: 40px;
+    color: var(--neon-cyan);
+    opacity: 0.7;
+    animation: rotate3dIcon 8s linear infinite;
+    filter: drop-shadow(0 0 8px rgba(0, 243, 255, 0.5));
+}
+
+.viewer-3d-placeholder:hover .placeholder-3d-icon .material-symbols-outlined {
+    opacity: 1;
+    animation-duration: 3s;
+}
+
+@keyframes rotate3dIcon {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Outer Ring Animation */
+.placeholder-3d-icon::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border: 1px dashed var(--cyber-border-dim);
+    border-radius: 50%;
+    animation: rotate3dIcon 12s linear infinite reverse;
+}
+
+.viewer-3d-placeholder:hover .placeholder-3d-icon::before {
+    border-color: rgba(0, 243, 255, 0.4);
+    animation-duration: 6s;
+}
+
+.placeholder-3d-text {
+    font-family: var(--font-cyber);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+}
+
+.placeholder-3d-subtext {
+    font-size: 12px;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+}
+
+.viewer-3d-placeholder:hover .placeholder-3d-text {
+    color: var(--neon-cyan);
+    text-shadow: 0 0 10px var(--neon-cyan-glow);
+}
+
+/* ===== CONTROLS GUIDE (Hướng dẫn điều khiển) ===== */
+.viewer-3d-controls-guide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 12px;
+    padding: 10px;
+    background: rgba(3, 7, 18, 0.6);
+    border: 1px solid var(--cyber-border-dim);
+    border-radius: var(--radius-sm);
+}
+
+.guide-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--text-dim);
+    font-family: var(--font-body);
+    letter-spacing: 0.02em;
+    transition: color 0.2s ease;
+}
+
+.guide-item:hover {
+    color: var(--neon-cyan);
+}
+
+.guide-item .material-symbols-outlined {
+    font-size: 16px;
+    color: var(--cyber-border-bright);
+    opacity: 0.7;
+}
+
+.guide-item:hover .material-symbols-outlined {
+    opacity: 1;
+    filter: drop-shadow(0 0 4px var(--neon-cyan));
+}
+
+/* ===== GRID CORNER DECORATIONS FOR 3D PANEL ===== */
+.panel-3d-viewer::before,
+.panel-3d-viewer::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .gallery-tab-switcher {
+        flex-direction: row;
+    }
+
+    .gallery-tab {
+        font-size: 11px;
+        padding: 8px 10px;
+        gap: 4px;
+    }
+
+    .gallery-tab span:not(.material-symbols-outlined):not(.badge-3d-glow) {
+        display: none;
+    }
+
+    .sketchfab-embed-wrapper {
+        height: 280px;
+    }
+
+    .viewer-3d-controls-guide {
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .guide-item span:not(.material-symbols-outlined) {
+        font-size: 10px;
+    }
+
+    .viewer-3d-hud-badge {
+        font-size: 9px;
+        padding: 4px 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .sketchfab-embed-wrapper {
+        height: 220px;
+    }
+
+    .viewer-3d-controls-guide {
+        display: none;
+    }
+}
